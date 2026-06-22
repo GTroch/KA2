@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. Kurzarbeit – Informatik Klasse 9ac – 22.06.2026</title>
+<style>
+  :root {
+    --primary: #1a3a6c;
+    --primary-light: #2e5fa3;
+    --accent: #e8711a;
+    --code-bg: #1e1e2e;
+    --code-fg: #cdd6f4;
+    --kw: #89b4fa;
+    --str: #a6e3a1;
+    --num: #fab387;
+    --cm: #6c7086;
+    --solution-bg: #f0fff4;
+    --solution-border: #38a169;
+    --hint-bg: #fffde7;
+    --hint-border: #d4a017;
+    --input-field: #fef9e7;
+    --disabled-btn: #adb5bd;
+    --section-i: #e8f0fe;
+    --section-ii: #fce8d5;
+    --section-iii: #e8fce8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #222;
+    line-height: 1.6;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  .exam-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 28px 40px 22px;
+    position: relative;
+  }
+  .exam-header .school { font-size: 0.85rem; opacity: 0.85; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .exam-header h1 { font-size: 1.55rem; font-weight: 700; margin-bottom: 4px; }
+  .exam-header .meta { font-size: 0.9rem; opacity: 0.9; margin-bottom: 16px; }
+  .exam-header .total-badge {
+    position: absolute; top: 28px; right: 40px;
+    background: var(--accent); color: white;
+    font-weight: 700; font-size: 1.1rem;
+    padding: 8px 18px; border-radius: 20px;
+  }
+  .student-fields {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .student-fields label { font-size: 0.9rem; opacity: 0.9; display: flex; align-items: center; gap: 8px; }
+  .student-fields input {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);
+    color: white; border-radius: 6px; padding: 4px 10px; font-size: 0.9rem;
+    outline: none; width: 200px;
+  }
+  .student-fields input::placeholder { color: rgba(255,255,255,0.6); }
+  .student-fields input:focus { background: rgba(255,255,255,0.25); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: white; padding: 10px 40px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.82rem; color: #555;
+  }
+  .progress-bar-wrap .label { white-space: nowrap; }
+  .progress-bar {
+    flex: 1; height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden;
+  }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #38a169, #68d391); width: 0%; transition: width 0.4s; border-radius: 4px; }
+  #solved-count { font-weight: 700; color: var(--primary); }
+
+  /* ── CONTENT WRAPPER ── */
+  .content { max-width: 920px; margin: 0 auto; padding: 28px 20px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--primary); color: white;
+    padding: 12px 22px; border-radius: 10px 10px 0 0;
+    margin-top: 32px;
+  }
+  .section-header h2 { font-size: 1.1rem; }
+  .section-header .be-badge {
+    margin-left: auto; background: rgba(255,255,255,0.2);
+    padding: 2px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700;
+  }
+
+  /* ── AUFGABE CARD ── */
+  .aufgabe {
+    background: white; border: 1px solid #dee2e6;
+    border-top: none; padding: 20px 24px;
+  }
+  .aufgabe:last-child { border-radius: 0 0 10px 10px; }
+  .aufgabe-title {
+    font-weight: 700; font-size: 1rem; color: var(--primary);
+    margin-bottom: 10px; display: flex; align-items: baseline; gap: 10px;
+  }
+  .aufgabe-title .be { font-weight: 400; font-size: 0.82rem; color: #666;
+    background: #e8f0fe; padding: 2px 8px; border-radius: 10px; }
+  .aufgabe p { margin-bottom: 10px; color: #444; font-size: 0.95rem; }
+
+  /* ── DIAGRAM ── */
+  .diagram {
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; margin: 16px 0; justify-content: center;
+  }
+  .diag-box {
+    background: #fff3e0; border: 2px solid var(--accent);
+    padding: 8px 14px; border-radius: 8px; font-weight: 600;
+    font-size: 0.88rem; text-align: center; min-width: 110px;
+  }
+  .diag-box.blank {
+    background: var(--input-field); border: 2px dashed #aaa;
+    padding: 4px 6px;
+  }
+  .diag-box.blank input {
+    border: none; outline: none; background: transparent;
+    font-family: inherit; font-size: 0.88rem; font-weight: 600;
+    text-align: center; width: 120px; color: #333;
+  }
+  .diag-arrow { font-size: 1.4rem; color: #888; }
+  .diag-box.result { background: #e8f5e9; border-color: var(--solution-border); }
+
+  /* ── CODE BLOCKS ── */
+  .code-wrap {
+    background: var(--code-bg);
+    color: var(--code-fg);          /* FIX: Textfarbe explizit hell setzen */
+    border-radius: 8px;
+    padding: 16px 20px; margin: 12px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem; overflow-x: auto; line-height: 1.7;
+  }
+  .code-wrap .kw  { color: var(--kw); }
+  .code-wrap .str { color: var(--str); }
+  .code-wrap .num { color: var(--num); }
+  .code-wrap .cm  { color: #9399b2; font-style: italic; }  /* helleres Grau für Kommentare */
+  .code-wrap .type   { color: #89dceb; }
+  .code-wrap .method { color: #cba6f7; }
+
+  /* inline code input */
+  .code-in {
+    display: inline-block;
+    background: #fef9c3; border: 1px solid #d4a017;
+    border-radius: 4px; color: #1a1a1a;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem; padding: 1px 6px;
+    vertical-align: middle; outline: none;
+  }
+  .code-in:focus { background: #fef08a; border-color: #b7791f; }
+  .code-in.sm { width: 90px; }
+  .code-in.md { width: 170px; }
+  .code-in.lg { width: 280px; }
+  .code-in.xl { width: 380px; }
+
+  /* ── TEXTAREAS ── */
+  .text-answer {
+    width: 100%; min-height: 80px; margin-top: 8px;
+    border: 1px solid #aaa; border-radius: 6px; padding: 10px 12px;
+    font-family: inherit; font-size: 0.92rem; resize: vertical;
+    background: #fafafa; outline: none;
+    transition: border-color 0.2s;
+  }
+  .text-answer:focus { border-color: var(--primary-light); background: white; }
+  .text-answer.code-textarea {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem; min-height: 100px;
+  }
+  .field-label { font-size: 0.83rem; color: #555; margin-top: 12px; margin-bottom: 4px; font-weight: 600; }
+
+  /* ── BUTTONS ── */
+  .btn-solution {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px; padding: 8px 18px;
+    background: var(--primary); color: white;
+    border: none; border-radius: 6px; cursor: pointer;
+    font-size: 0.88rem; font-weight: 600; transition: background 0.2s;
+  }
+  .btn-solution:hover:not(:disabled) { background: var(--primary-light); }
+  .btn-solution:disabled { background: var(--disabled-btn); cursor: not-allowed; opacity: 0.7; }
+
+  /* ── SOLUTION BOX ── */
+  .solution-box {
+    display: none; margin-top: 14px;
+    background: var(--solution-bg); border: 1px solid var(--solution-border);
+    border-radius: 8px; padding: 16px 20px;
+  }
+  .solution-box.visible { display: block; }
+  .solution-box h4 { color: var(--solution-border); font-size: 0.88rem; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 8px; }
+  .solution-box p { color: #2d6a4f; font-size: 0.92rem; margin-bottom: 6px; }
+  .solution-box .sol-code {
+    background: var(--code-bg);
+    color: var(--code-fg);          /* FIX: Textfarbe explizit hell setzen */
+    border-radius: 6px; padding: 12px 16px; margin: 8px 0;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 0.83rem;
+    overflow-x: auto; line-height: 1.65;
+  }
+  .solution-box .kw  { color: var(--kw); }
+  .solution-box .str { color: var(--str); }
+  .solution-box .cm  { color: #9399b2; font-style: italic; }  /* helleres Grau */
+  .solution-box .hl  { background: rgba(250,240,80,0.3); border-radius: 3px; padding: 1px 4px; }
+  .solution-box ul { padding-left: 18px; color: #2d6a4f; font-size: 0.92rem; }
+  .solution-box ul li { margin-bottom: 4px; }
+
+  /* ── SECTION COLORS ── */
+  .sec-0 .section-header  { background: #4a5568; }
+  .sec-i .section-header  { background: #2b6cb0; }
+  .sec-ii .section-header { background: #c05621; }
+  .sec-iii .section-header{ background: #276749; }
+
+  .aufgabe + .aufgabe { border-top: 1px dashed #dee2e6; }
+
+  hr.divider { border: none; border-top: 1px dashed #ddd; margin: 16px 0; }
+
+  .indent  { display: inline-block; width: 24px; }
+  .indent2 { display: inline-block; width: 48px; }
+
+  @media (max-width: 640px) {
+    .exam-header { padding: 18px 16px; }
+    .exam-header .total-badge { position: static; display: inline-block; margin-top: 10px; }
+    .content { padding: 16px 10px; }
+    .code-in.xl { width: 240px; }
+    .student-fields input { width: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="exam-header">
+  <div class="school">Gymnasium Waldkraiburg &nbsp;|&nbsp; Informatik</div>
+  <h1>2. Kurzarbeit &ndash; Klasse 9ac</h1>
+  <div class="meta">22. Juni 2026 &nbsp;&bull;&nbsp; Dauer: 45 Minuten &nbsp;&bull;&nbsp; Hilfsmittel: keine</div>
+  <div class="total-badge">50 BE</div>
+  <div class="student-fields">
+    <label>Name: <input type="text" placeholder="Vor- und Nachname"></label>
+    <label>Punkte: <input type="text" placeholder="&nbsp;&nbsp;/ 50" style="width:80px"></label>
+    <label>Note: <input type="text" placeholder="&nbsp;&nbsp;" style="width:60px"></label>
+  </div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div class="progress-bar-wrap">
+  <span class="label">Fortschritt:</span>
+  <div class="progress-bar"><div class="progress-bar-fill" id="progress-fill"></div></div>
+  <span><span id="solved-count">0</span> von 14 Aufgabenteilen bearbeitet</span>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════════════
+     ABSCHNITT 0 – Java Grundlagen
+══════════════════════════════════════════════════════ -->
+<div class="sec-0">
+  <div class="section-header">
+    <h2>&#9654; Vorbemerkungen – Java Grundlagen</h2>
+    <span class="be-badge">5 BE</span>
+  </div>
+
+  <!-- 0.1 Schaubild -->
+  <div class="aufgabe" id="card-0-1">
+    <div class="aufgabe-title">Aufgabe 1.1 <span class="be">3 BE</span></div>
+    <p>Vervollständige das Schaubild zur Java-Kompilierung, indem du die fehlenden Beschriftungen einträgst:</p>
+
+    <div class="diagram">
+      <div class="diag-box">Programm<br>in Java<br><small>(.java)</small></div>
+      <div class="diag-arrow">&#9658;</div>
+      <div class="diag-box blank"><input type="text" class="diag-input" data-q="0-1" placeholder="?" id="diag1" title="Schritt 1"></div>
+      <div class="diag-arrow">&#9658;</div>
+      <div class="diag-box blank"><input type="text" class="diag-input" data-q="0-1" placeholder="?" id="diag2" title="Ergebnis"></div>
+      <div class="diag-arrow">&#9658;</div>
+      <div class="diag-box blank"><input type="text" class="diag-input" data-q="0-1" placeholder="?" id="diag3" title="Ausführung"></div>
+      <div class="diag-arrow">&#9658;</div>
+      <div class="diag-box result">Maschinen&shy;code</div>
+    </div>
+
+    <button class="btn-solution" id="btn-0-1" disabled onclick="toggleSolution('sol-0-1', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-0-1">
+      <h4>&#10003; Musterlösung</h4>
+      <div class="diagram" style="margin:8px 0">
+        <div class="diag-box">Programm<br>in Java (.java)</div>
+        <div class="diag-arrow">&#9658;</div>
+        <div class="diag-box" style="background:#dbeafe;border-color:#3b82f6"><strong>Java-Compiler</strong></div>
+        <div class="diag-arrow">&#9658;</div>
+        <div class="diag-box" style="background:#dbeafe;border-color:#3b82f6"><strong>Bytecode</strong><br><small>(.class-Datei)</small></div>
+        <div class="diag-arrow">&#9658;</div>
+        <div class="diag-box" style="background:#dbeafe;border-color:#3b82f6"><strong>JVM</strong><br><small>(Interpreter)</small></div>
+        <div class="diag-arrow">&#9658;</div>
+        <div class="diag-box result">Maschinencode</div>
+      </div>
+      <ul>
+        <li><strong>Java-Compiler</strong> übersetzt den Quellcode in plattformunabhängigen Bytecode.</li>
+        <li><strong>Bytecode</strong> (.class-Datei) ist kein echter Maschinencode, sondern ein Zwischenformat.</li>
+        <li><strong>JVM</strong> (Java Virtual Machine) führt den Bytecode auf dem jeweiligen Betriebssystem aus.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 0.2 Plattformunabhängigkeit -->
+  <div class="aufgabe" id="card-0-2">
+    <div class="aufgabe-title">Aufgabe 1.2 <span class="be">2 BE</span></div>
+    <p>Erkläre, warum Java-Programme <strong>plattformunabhängig</strong> sind. Beziehe dich dabei auf das Schaubild.</p>
+    <textarea class="text-answer" id="ta-0-2" data-q="0-2" placeholder="Deine Antwort…" rows="4"></textarea>
+    <button class="btn-solution" id="btn-0-2" disabled onclick="toggleSolution('sol-0-2', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-0-2">
+      <h4>&#10003; Musterlösung</h4>
+      <p>Der Java-Compiler übersetzt das Programm nur einmal in <strong>Bytecode</strong>. Dieser Bytecode ist kein gerätespezifischer Maschinencode, sondern ein plattformunabhängiges Zwischenformat. Auf jedem Betriebssystem, das eine <strong>JVM</strong> (Java Virtual Machine) installiert hat, kann dieser Bytecode ausgeführt werden. Damit gilt das Prinzip <em>„Write once, run anywhere"</em>: Das Programm muss nicht für jede Plattform separat übersetzt werden.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ABSCHNITT I – Klasse Konto
+══════════════════════════════════════════════════════ -->
+<div class="sec-i">
+  <div class="section-header">
+    <h2>&#9654; Aufgaben zur Klasse <code>Konto</code></h2>
+    <span class="be-badge">27 BE</span>
+  </div>
+
+  <!-- 1.1 Attribute + Konstruktor -->
+  <div class="aufgabe" id="card-1-1">
+    <div class="aufgabe-title">Aufgabe 1.1 – Attribute und Konstruktor <span class="be">5 BE</span></div>
+    <p>Vervollständige die Klasse <code>Konto</code>: Trage die vier <strong>Attribute</strong> und den <strong>Konstruktor-Rumpf</strong> ein.</p>
+
+    <div class="code-wrap" id="cw-1-1">
+<span class="kw">public class</span> <span class="type">Konto</span> {<br>
+<br>
+<span class="indent"></span><span class="cm">// ① Attribute (je 0,5 BE):</span><br>
+<span class="indent"></span><input type="text" class="code-in md" data-q="1-1" placeholder="Attribut 1"><br>
+<span class="indent"></span><input type="text" class="code-in md" data-q="1-1" placeholder="Attribut 2"><br>
+<span class="indent"></span><input type="text" class="code-in md" data-q="1-1" placeholder="Attribut 3"><br>
+<span class="indent"></span><input type="text" class="code-in md" data-q="1-1" placeholder="Attribut 4"><br>
+<br>
+<span class="indent"></span><span class="cm">// ② Konstruktor:</span><br>
+<span class="indent"></span><span class="kw">public</span> <span class="type">Konto</span>(<span class="kw">int</span> nummer, <span class="type">String</span> name, <span class="kw">double</span> startBetrag, <span class="kw">double</span> limit) {<br>
+<span class="indent2"></span><input type="text" class="code-in lg" data-q="1-1" placeholder="Zuweisung 1"><br>
+<span class="indent2"></span><input type="text" class="code-in lg" data-q="1-1" placeholder="Zuweisung 2"><br>
+<span class="indent2"></span><input type="text" class="code-in lg" data-q="1-1" placeholder="Zuweisung 3"><br>
+<span class="indent2"></span><input type="text" class="code-in lg" data-q="1-1" placeholder="Zuweisung 4"><br>
+<span class="indent"></span>}<br>
+}
+    </div>
+
+    <button class="btn-solution" id="btn-1-1" disabled onclick="toggleSolution('sol-1-1', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-1-1">
+      <h4>&#10003; Musterlösung</h4>
+      <div class="sol-code">
+<span class="kw">public class</span> <span class="type">Konto</span> {<br>
+<br>
+&nbsp;&nbsp;<span class="cm">// Attribute:</span><br>
+&nbsp;&nbsp;<span class="hl"><span class="kw">String</span> inhaber;</span><br>
+&nbsp;&nbsp;<span class="hl"><span class="kw">double</span> kontostand;</span><br>
+&nbsp;&nbsp;<span class="hl"><span class="kw">int</span> kontonummer;</span><br>
+&nbsp;&nbsp;<span class="hl"><span class="kw">double</span> ueberziehungsLimit;</span><br>
+<br>
+&nbsp;&nbsp;<span class="cm">// Konstruktor:</span><br>
+&nbsp;&nbsp;<span class="kw">public</span> <span class="type">Konto</span>(<span class="kw">int</span> nummer, <span class="kw">String</span> name, <span class="kw">double</span> startBetrag, <span class="kw">double</span> limit) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">kontonummer = nummer;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">inhaber = name;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">kontostand = startBetrag;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">ueberziehungsLimit = limit;</span><br>
+&nbsp;&nbsp;}<br>
+}
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 Aufgabe Konstruktor -->
+  <div class="aufgabe" id="card-1-2">
+    <div class="aufgabe-title">Aufgabe 1.2 – Aufgabe des Konstruktors <span class="be">4 BE</span></div>
+
+    <div class="field-label">a) Erkläre in eigenen Worten, welche Aufgabe ein Konstruktor in Java hat:</div>
+    <textarea class="text-answer" id="ta-1-2a" data-q="1-2" placeholder="Deine Erklärung…" rows="3"></textarea>
+
+    <div class="field-label">b) Schreibe den Aufruf des Konstruktors im Hauptprogramm (z.&nbsp;B. für Konto mit Nr. 1001, Inhaber „Max Mustermann", Startguthaben 500,00&nbsp;€, Limit 200,00&nbsp;€):</div>
+    <textarea class="text-answer code-textarea" id="ta-1-2b" data-q="1-2" placeholder="Konto ... = new Konto(...);" rows="3"></textarea>
+
+    <button class="btn-solution" id="btn-1-2" disabled onclick="toggleSolution('sol-1-2', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-1-2">
+      <h4>&#10003; Musterlösung</h4>
+      <p><strong>a)</strong> Der Konstruktor wird beim Erzeugen eines neuen Objekts automatisch aufgerufen. Er initialisiert das Objekt, indem er den Attributen die übergebenen Parameterwerte zuweist. Ohne Konstruktor hätten die Attribute undefinierte oder Standardwerte.</p>
+      <p><strong>b) Aufruf im Hauptprogramm:</strong></p>
+      <div class="sol-code"><span class="hl"><span class="type">Konto</span> k1 = <span class="kw">new</span> <span class="type">Konto</span>(<span class="num">1001</span>, <span class="str">"Max Mustermann"</span>, <span class="num">500.0</span>, <span class="num">200.0</span>);</span></div>
+    </div>
+  </div>
+
+  <!-- 2.1 einzahlen() -->
+  <div class="aufgabe" id="card-2-1">
+    <div class="aufgabe-title">Aufgabe 2.1 – Methode <code>einzahlen()</code> vervollständigen <span class="be">4 BE</span></div>
+    <p>Trage die fehlenden Teile der Methode <code>einzahlen()</code> ein. Die Methode soll nur positive Beträge annehmen und den Kontostand aktualisieren.</p>
+
+    <div class="code-wrap" id="cw-2-1">
+<span class="kw">public void</span> <span class="method">einzahlen</span>(<span class="kw">double</span> betrag) {<br>
+<span class="indent"></span><span class="kw">if</span> ( <input type="text" class="code-in md" data-q="2-1" placeholder="Bedingung"> ) {<br>
+<span class="indent2"></span><input type="text" class="code-in xl" data-q="2-1" placeholder="kontostand aktualisieren"><br>
+<span class="indent2"></span><span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Einzahlung: "</span> + betrag + <span class="str">" Euro auf Konto "</span> + kontonummer);<br>
+<span class="indent"></span>} <span class="kw">else</span> {<br>
+<span class="indent2"></span><input type="text" class="code-in xl" data-q="2-1" placeholder="Fehlermeldung ausgeben"><br>
+<span class="indent"></span>}<br>
+}
+    </div>
+
+    <button class="btn-solution" id="btn-2-1" disabled onclick="toggleSolution('sol-2-1', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-2-1">
+      <h4>&#10003; Musterlösung</h4>
+      <div class="sol-code">
+<span class="kw">public void</span> <span class="method">einzahlen</span>(<span class="kw">double</span> betrag) {<br>
+&nbsp;&nbsp;<span class="kw">if</span> ( <span class="hl">betrag &gt; 0</span> ) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">kontostand = kontostand + betrag;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Einzahlung: "</span> + betrag + <span class="str">" Euro auf Konto "</span> + kontonummer);<br>
+&nbsp;&nbsp;} <span class="kw">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl"><span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Fehler: Einzahlungsbetrag muss positiv sein."</span>);</span><br>
+&nbsp;&nbsp;}<br>
+}
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 Aufruf einzahlen -->
+  <div class="aufgabe" id="card-2-2">
+    <div class="aufgabe-title">Aufgabe 2.2 – Aufruf im Hauptprogramm <span class="be">3 BE</span></div>
+    <p>Gegeben ist das Konto-Objekt <code>k1</code> aus Aufgabe 1.2. Schreibe den Aufruf der Methode <code>einzahlen()</code> mit dem Betrag <strong>200,00&nbsp;€</strong> im Hauptprogramm:</p>
+    <textarea class="text-answer code-textarea" id="ta-2-2" data-q="2-2" placeholder="k1.einzahlen(...);" rows="4"></textarea>
+    <p style="margin-top:8px">Welche Ausgabe erzeugt das Programm? Schreibe den genauen Ausgabetext:</p>
+    <textarea class="text-answer" id="ta-2-2b" data-q="2-2" placeholder="Ausgabe auf der Konsole…" rows="2"></textarea>
+
+    <button class="btn-solution" id="btn-2-2" disabled onclick="toggleSolution('sol-2-2', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-2-2">
+      <h4>&#10003; Musterlösung</h4>
+      <p><strong>Aufruf:</strong></p>
+      <div class="sol-code"><span class="hl">k1.<span class="method">einzahlen</span>(<span class="num">200.0</span>);</span></div>
+      <p><strong>Konsolenausgabe:</strong></p>
+      <div class="sol-code" style="color:#a6e3a1"><span class="hl">Einzahlung: 200.0 Euro auf Konto 1001</span></div>
+      <p><em>(Die Kontonummer entspricht der Nummer des Konto-Objekts, hier 1001.)</em></p>
+    </div>
+  </div>
+
+  <!-- 4.1 zinsenGutschreiben -->
+  <div class="aufgabe" id="card-4-1">
+    <div class="aufgabe-title">Aufgabe 3 – Methode <code>zinsenGutschreiben()</code> schreiben <span class="be">6 BE</span></div>
+    <p>Vervollständige die Methode <code>zinsenGutschreiben()</code>. Zinsen werden nur gutgeschrieben, wenn der Kontostand positiv ist. Der Zinsbetrag berechnet sich aus <em>Kontostand × Zinssatz / 100</em>.</p>
+
+    <div class="code-wrap" id="cw-4-1">
+<span class="kw">public void</span> <span class="method">zinsenGutschreiben</span>(<span class="kw">double</span> zinssatzInProzent) {<br>
+<span class="indent"></span><span class="kw">if</span> ( <input type="text" class="code-in md" data-q="4-1" placeholder="Bedingung"> ) {<br>
+<span class="indent2"></span><span class="kw">double</span> zinsbetrag = <input type="text" class="code-in xl" data-q="4-1" placeholder="Berechnung">;<br>
+<span class="indent2"></span><input type="text" class="code-in xl" data-q="4-1" placeholder="kontostand aktualisieren"><br>
+<span class="indent2"></span><span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Zinsen ("</span> + zinssatzInProzent + <span class="str">" %): +"</span> + zinsbetrag + <span class="str">" Euro auf Konto "</span> + kontonummer);<br>
+<span class="indent"></span>} <span class="kw">else</span> {<br>
+<span class="indent2"></span><input type="text" class="code-in xl" data-q="4-1" placeholder="Fehlermeldung ausgeben"><br>
+<span class="indent"></span>}<br>
+}
+    </div>
+
+    <button class="btn-solution" id="btn-4-1" disabled onclick="toggleSolution('sol-4-1', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-4-1">
+      <h4>&#10003; Musterlösung</h4>
+      <div class="sol-code">
+<span class="kw">public void</span> <span class="method">zinsenGutschreiben</span>(<span class="kw">double</span> zinssatzInProzent) {<br>
+&nbsp;&nbsp;<span class="kw">if</span> ( <span class="hl">kontostand &gt; 0</span> ) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">double</span> zinsbetrag = <span class="hl">kontostand * zinssatzInProzent / 100</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">kontostand = kontostand + zinsbetrag;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Zinsen ("</span> + zinssatzInProzent + <span class="str">" %): +"</span> + zinsbetrag + <span class="str">" Euro auf Konto "</span> + kontonummer);<br>
+&nbsp;&nbsp;} <span class="kw">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl"><span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Keine Zinsen &#8211; Kontostand nicht positiv."</span>);</span><br>
+&nbsp;&nbsp;}<br>
+}
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.2 Ausgabetext -->
+  <div class="aufgabe" id="card-4-2">
+    <div class="aufgabe-title">Aufgabe 4.2 – Genaue Konsolenausgabe <span class="be">3 BE</span></div>
+    <p>Das Konto <code>k1</code> hat einen Kontostand von <strong>100,00&nbsp;€</strong>. Die Methode <code>zinsenGutschreiben()</code> wird mit einem Zinssatz von <strong>2&nbsp;%</strong> aufgerufen. Schreibe die genaue Konsolenausgabe:</p>
+    <textarea class="text-answer code-textarea" id="ta-4-2" data-q="4-2" placeholder="Zinsen (...)" rows="2"></textarea>
+
+    <button class="btn-solution" id="btn-4-2" disabled onclick="toggleSolution('sol-4-2', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-4-2">
+      <h4>&#10003; Musterlösung</h4>
+      <p>Berechnung: zinsbetrag = 100.0 × 2.0 / 100 = <strong>2.0</strong></p>
+      <div class="sol-code" style="color:#a6e3a1"><span class="hl">Zinsen (2.0 %): +2.0 Euro auf Konto 1001</span></div>
+      <p><em>(Die genaue Kontonummer hängt vom Konto-Objekt ab; in der Prüfung wird die tatsächliche Nummer akzeptiert.)</em></p>
+    </div>
+  </div>
+
+  <!-- 4.3 Rückgabetyp void -->
+  <div class="aufgabe" id="card-4-3">
+    <div class="aufgabe-title">Aufgabe 4.3 – Rückgabetyp <code>void</code> <span class="be">3 BE</span></div>
+    <p>Die Methode <code>zinsenGutschreiben()</code> hat den Rückgabetyp <code>void</code>.</p>
+    <div class="field-label">a) Was bedeutet der Rückgabetyp <code>void</code>?</div>
+    <textarea class="text-answer" id="ta-4-3a" data-q="4-3" placeholder="Deine Erklärung…" rows="3"></textarea>
+    <div class="field-label">b) Warum ist <code>void</code> hier sinnvoll?</div>
+    <textarea class="text-answer" id="ta-4-3b" data-q="4-3" placeholder="Begründung…" rows="2"></textarea>
+
+    <button class="btn-solution" id="btn-4-3" disabled onclick="toggleSolution('sol-4-3', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-4-3">
+      <h4>&#10003; Musterlösung</h4>
+      <p><strong>a)</strong> <code>void</code> bedeutet, dass die Methode <strong>keinen Wert zurückgibt</strong>. Sie führt eine Aktion aus (hier: Kontostand verändern und Meldung ausgeben), liefert aber kein Ergebnis an den Aufrufer zurück. Das Schlüsselwort <code>return</code> entfällt oder steht ohne Wert.</p>
+      <p><strong>b)</strong> <code>void</code> ist hier sinnvoll, weil das Ergebnis der Zinsgutschrift direkt im Attribut <code>kontostand</code> gespeichert wird. Der Aufrufer muss keinen Rückgabewert weiterverarbeiten; die Änderung ist am Objekt selbst ablesbar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ABSCHNITT II – Klasse Bank
+══════════════════════════════════════════════════════ -->
+<div class="sec-ii">
+  <div class="section-header">
+    <h2>&#9654; Aufgaben zur Klasse <code>Bank</code></h2>
+    <span class="be-badge">8 BE</span>
+  </div>
+
+  <!-- Bank 1.1 ArrayList -->
+  <div class="aufgabe" id="card-b1-1">
+    <div class="aufgabe-title">Aufgabe 1.1 – <code>ArrayList</code> einbinden <span class="be">4 BE</span></div>
+
+    <div class="field-label">a) Schreibe die Import-Anweisung, die für die Nutzung einer <code>ArrayList</code> benötigt wird:</div>
+    <textarea class="text-answer code-textarea" id="ta-b1-1a" data-q="b1-1" placeholder="import ..." rows="2"></textarea>
+
+    <div class="field-label">b) Erkläre kurz, welche Aufgabe eine <code>ArrayList</code> in Java hat und warum sie hier verwendet wird:</div>
+    <textarea class="text-answer" id="ta-b1-1b" data-q="b1-1" placeholder="Deine Erklärung…" rows="4"></textarea>
+
+    <button class="btn-solution" id="btn-b1-1" disabled onclick="toggleSolution('sol-b1-1', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-b1-1">
+      <h4>&#10003; Musterlösung</h4>
+      <p><strong>a) Import-Anweisung:</strong></p>
+      <div class="sol-code"><span class="hl"><span class="kw">import</span> java.util.<span class="type">ArrayList</span>;</span></div>
+      <p><strong>b) Erklärung:</strong> Eine <code>ArrayList</code> ist eine <strong>dynamische Liste</strong> in Java. Im Gegensatz zu einem normalen Array kann sie beliebig viele Elemente aufnehmen, ohne dass die Größe vorab festgelegt werden muss. Sie bietet Methoden wie <code>add()</code>, <code>get()</code>, <code>remove()</code> und <code>size()</code>. In der Klasse <code>Bank</code> wird sie verwendet, um alle eröffneten <code>Konto</code>-Objekte zu verwalten, da die Anzahl der Konten zur Kompilierzeit noch nicht bekannt ist.</p>
+    </div>
+  </div>
+
+  <!-- Bank 1.2 kontoEroeffnen -->
+  <div class="aufgabe" id="card-b1-2">
+    <div class="aufgabe-title">Aufgabe 1.2 – Methode <code>kontoEroeffnen()</code> vervollständigen <span class="be">4 BE</span></div>
+    <p>Fülle die vier Lücken (①–④) in der Methode <code>kontoEroeffnen()</code> aus:</p>
+
+    <div class="code-wrap" id="cw-b1-2">
+<span class="kw">public</span> <input type="text" class="code-in sm" data-q="b1-2" placeholder="①"> <span class="method">kontoEroeffnen</span>(<span class="type">String</span> inhaber, <span class="kw">double</span> startBetrag, <span class="kw">double</span> limit) {<br>
+<span class="indent"></span><input type="text" class="code-in sm" data-q="b1-2" placeholder="②"> neuesKonto = <input type="text" class="code-in md" data-q="b1-2" placeholder="③">(naechsteKontonummer, inhaber, startBetrag, limit);<br>
+<span class="indent"></span>kontenListe.<input type="text" class="code-in sm" data-q="b1-2" placeholder="④">(neuesKonto);<br>
+<span class="indent"></span>naechsteKontonummer<input type="text" class="code-in sm" data-q="b1-2" placeholder="⑤">;<br>
+<span class="indent"></span><span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Konto eröffnet für: "</span> + inhaber);<br>
+<span class="indent"></span><span class="kw">return</span> neuesKonto;<br>
+}
+    </div>
+
+    <button class="btn-solution" id="btn-b1-2" disabled onclick="toggleSolution('sol-b1-2', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-b1-2">
+      <h4>&#10003; Musterlösung</h4>
+      <div class="sol-code">
+<span class="kw">public</span> <span class="hl"><span class="type">Konto</span></span> <span class="method">kontoEroeffnen</span>(<span class="type">String</span> inhaber, <span class="kw">double</span> startBetrag, <span class="kw">double</span> limit) {<br>
+&nbsp;&nbsp;<span class="hl"><span class="type">Konto</span></span> neuesKonto = <span class="hl"><span class="kw">new</span> <span class="type">Konto</span></span>(naechsteKontonummer, inhaber, startBetrag, limit);<br>
+&nbsp;&nbsp;kontenListe.<span class="hl"><span class="method">add</span></span>(neuesKonto);<br>
+&nbsp;&nbsp;naechsteKontonummer<span class="hl">++</span>;<br>
+&nbsp;&nbsp;<span class="type">System</span>.out.<span class="method">println</span>(<span class="str">"Konto eröffnet für: "</span> + inhaber);<br>
+&nbsp;&nbsp;<span class="kw">return</span> neuesKonto;<br>
+}
+      </div>
+      <ul>
+        <li>① <code>Konto</code> – Rückgabetyp der Methode</li>
+        <li>② <code>Konto</code> – Datentyp der lokalen Variable</li>
+        <li>③ <code>new Konto</code> – Konstruktoraufruf erzeugt neues Objekt</li>
+        <li>④ <code>add</code> – fügt das neue Konto der ArrayList hinzu</li>
+        <li>⑤ <code>++</code> – erhöht die nächste Kontonummer um 1</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ABSCHNITT III – Datenbanken MS Access
+══════════════════════════════════════════════════════ -->
+<div class="sec-iii">
+  <div class="section-header">
+    <h2>&#9654; Datenbanken mit MS Access</h2>
+    <span class="be-badge">9 BE</span>
+  </div>
+
+  <!-- DB 1.1 -->
+  <div class="aufgabe" id="card-d1-1">
+    <div class="aufgabe-title">Aufgabe 1.1 – 3-Schichten-Modell (ANSI-SPARC) <span class="be">4 BE</span></div>
+    <div class="field-label">a) Benenne die drei Schichten des ANSI-SPARC-Modells und erkläre sie kurz:</div>
+    <textarea class="text-answer" id="ta-d1-1a" data-q="d1-1" placeholder="1. Schicht: …&#10;2. Schicht: …&#10;3. Schicht: …" rows="5"></textarea>
+    <div class="field-label">b) Auf welcher Schicht arbeitet ein normaler Anwender von MS Access? Begründe kurz.</div>
+    <textarea class="text-answer" id="ta-d1-1b" data-q="d1-1" placeholder="Deine Antwort…" rows="3"></textarea>
+
+    <button class="btn-solution" id="btn-d1-1" disabled onclick="toggleSolution('sol-d1-1', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-d1-1">
+      <h4>&#10003; Musterlösung</h4>
+      <p><strong>a) Die drei Schichten:</strong></p>
+      <ul>
+        <li><strong>Externe Schicht (Benutzerebene)</strong>: Was der einzelne Benutzer sieht – individuelle Sichten (Views), Formulare, Berichte. Jeder Benutzer kann eine andere Sicht auf die Daten haben.</li>
+        <li><strong>Konzeptionelle Schicht (logische Ebene)</strong>: Die gesamte logische Struktur der Datenbank – Tabellen, Beziehungen, Attribute. Unabhängig von der physischen Speicherung.</li>
+        <li><strong>Interne Schicht (physische Ebene)</strong>: Wie Daten tatsächlich auf dem Speichermedium abgelegt sind – Dateiformate, Indizes, Speicheroptimierungen.</li>
+      </ul>
+      <p><strong>b)</strong> Ein normaler MS-Access-Anwender arbeitet auf der <strong>externen Schicht</strong>. Er nutzt Formulare und Berichte und sieht nur die für ihn relevante Darstellung der Daten, nicht die interne Datenbankstruktur.</p>
+    </div>
+  </div>
+
+  <!-- DB 1.2 Berichte -->
+  <div class="aufgabe" id="card-d1-2">
+    <div class="aufgabe-title">Aufgabe 1.2 – Berichte in MS Access <span class="be">2 BE</span></div>
+    <p>Wozu dienen <strong>Berichte</strong> (Reports) in MS Access?</p>
+    <textarea class="text-answer" id="ta-d1-2" data-q="d1-2" placeholder="Deine Antwort…" rows="3"></textarea>
+
+    <button class="btn-solution" id="btn-d1-2" disabled onclick="toggleSolution('sol-d1-2', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-d1-2">
+      <h4>&#10003; Musterlösung</h4>
+      <p>Berichte dienen zur <strong>übersichtlichen, druckfähigen Darstellung</strong> von Datenbankdaten. Sie ermöglichen die strukturierte Aufbereitung und Formatierung von Daten aus Tabellen oder Abfragen. Im Gegensatz zu Formularen sind Berichte für die <strong>Ausgabe</strong> (z.&nbsp;B. Drucken oder als PDF-Export) optimiert und erlauben keine direkte Dateneingabe.</p>
+    </div>
+  </div>
+
+  <!-- DB 1.3 Datenquellen -->
+  <div class="aufgabe" id="card-d1-3">
+    <div class="aufgabe-title">Aufgabe 1.3 – Datenquellen für Berichte <span class="be">3 BE</span></div>
+    <p>Nenne und erkläre <strong>drei verschiedene Datenquellen</strong>, die in MS Access als Grundlage für Berichte verwendet werden können:</p>
+    <textarea class="text-answer" id="ta-d1-3" data-q="d1-3" placeholder="1. …&#10;2. …&#10;3. …" rows="5"></textarea>
+
+    <button class="btn-solution" id="btn-d1-3" disabled onclick="toggleSolution('sol-d1-3', this)">&#128274; Lösung anzeigen</button>
+    <div class="solution-box" id="sol-d1-3">
+      <h4>&#10003; Musterlösung</h4>
+      <ul>
+        <li><strong>Tabellen</strong>: Direkte Verwendung einer Datenbanktabelle als Datenquelle. Der Bericht zeigt alle Datensätze der Tabelle.</li>
+        <li><strong>Abfragen (Queries)</strong>: Gefilterte oder verknüpfte Datenmengen aus einer oder mehreren Tabellen. Ermöglicht die gezielte Auswahl relevanter Daten für den Bericht.</li>
+        <li><strong>SQL-Anweisungen</strong>: Direkt eingegebene SQL-Befehle als Datenquelle. Maximale Flexibilität bei der Datenauswahl und -aufbereitung.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div style="text-align:center;margin-top:40px;color:#888;font-size:0.8rem">
+  Gymnasium Waldkraiburg &nbsp;&bull;&nbsp; 2. Kurzarbeit Informatik 9ac &nbsp;&bull;&nbsp; 22.06.2026
+</div>
+
+</div><!-- /content -->
+
+<script>
+const solved = new Set();
+const totalCards = 14;
+
+function markSolved(qId) {
+  if (!solved.has(qId)) {
+    solved.add(qId);
+    updateProgress();
+    const btn = document.getElementById('btn-' + qId);
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '&#128275; Lösung anzeigen';
+    }
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((solved.size / totalCards) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('solved-count').textContent = solved.size;
+}
+
+function toggleSolution(solId, btn) {
+  const box = document.getElementById(solId);
+  if (!box) return;
+  const visible = box.classList.contains('visible');
+  box.classList.toggle('visible', !visible);
+  btn.innerHTML = visible
+    ? '&#128275; Lösung anzeigen'
+    : '&#128065; Lösung verbergen';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('input.code-in, input.diag-input').forEach(el => {
+    el.addEventListener('input', () => {
+      const q = el.dataset.q;
+      if (q && el.value.trim().length >= 1) markSolved(q);
+    });
+  });
+  document.querySelectorAll('textarea.text-answer').forEach(el => {
+    el.addEventListener('input', () => {
+      const q = el.dataset.q;
+      if (q && el.value.trim().length >= 3) markSolved(q);
+    });
+  });
+});
+</script>
+</body>
+</html>
